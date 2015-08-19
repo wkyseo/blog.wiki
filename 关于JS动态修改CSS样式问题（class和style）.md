@@ -22,28 +22,43 @@ setAttribute()对id同样适用。
 
 ##添加行内样式
 直接使用 dom_obj.style.*** = "***"; 来进行对其样式的覆盖。由于行内样式优先级最高，所以能覆盖其他节点的样式。
-该方法也是极为常用的，唯一需要注意的就是对于**样式名的大小写问题**。如：border-left  应该为 borderLeft 。
-    使用该方法我们可能需要用到计算当前样式值的方法。这里也具有兼容性问题。currentStyle只有IE支持。取得当前应用的样getComputedStyle支持FF，Opera，Safari，Chrome等浏览器。取得最终应用的样式。
+该方法也是极为常用的，唯一需要注意的就是对于样式名的大小写问题。如：border-left  应该为 borderLeft 。
+
+使用该方法我们可能需要用到计算当前样式值的方法。这里也具有兼容性问题。currentStyle只有IE支持。取得当前应用的样getComputedStyle支持FF，Opera，Safari，Chrome等浏览器。取得最终应用的样式。
 
 `script type="text/javascript">
+
     var obj = document.getElementById("div");
+
     objh=document.defaultView.getComputedStyle(obj,null).height;
+
     //或者
     objh=window.getComputedStyle(obj,null)[height];
+
     //IE下 需要
     objh=obj.currentStyle[height];
+
 </script>`
 
 解决兼容性的方法
 
-`    function getStyle(element,property) {
+`function getStyle(element,property) {
+
     　　var value = element.style[camelize(property)];
+
     　　if(!value) {
+
     　　　　if(document.defaultView && document.defaultView.getComputedStyle) {
+
     　　　　　　value = document.defaultView.getComputedStyle(element).getPropertyValue(property);
+
     　　　　} else if(element.currentStyle) {
+
     　　　　　　value = element.currentStyle[camelize(property)];
+
     　　 　　}
-    　　}   
+
+    　　} 
+  
     　　return value;
     }`
