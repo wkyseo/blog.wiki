@@ -1,1 +1,1 @@
-classname设置对象样式会覆盖对象的的class属性，但是其他类选择器不会覆盖,仅仅class而已
+classname设置对象样式会覆盖对象的的class属性，但是其他类选择器不会覆盖,仅仅当前元素的class覆盖而已
