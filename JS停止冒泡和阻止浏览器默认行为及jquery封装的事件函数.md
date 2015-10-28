@@ -1,4 +1,4 @@
-## 防止冒泡 ##
+## 防止传播（捕获和冒泡） ##
 
 > w3c的方法是event.stopPropagation()，IE是使用event.cancelBubble = true.
 
