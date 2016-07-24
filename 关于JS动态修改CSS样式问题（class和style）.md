@@ -12,11 +12,13 @@
 
 还有就是使用ES标准来进行修改，就是使用DOM的setAttribute方法。但是他有一个兼容性问题。
 
-`    <script type="text/javascript">
+```
+    <script type="text/javascript">
       var obj = document.getElementById("div");
       obj.setAttribute("className","otherclass");//IE下使用className
       obj.setAttribute("class","otherclass");//FF下的方式 所以要注意
-    </script>`
+    </script>
+```
 
 setAttribute()对id同样适用。
 
@@ -26,7 +28,8 @@ setAttribute()对id同样适用。
 
 使用该方法我们可能需要用到计算当前样式值的方法。这里也具有兼容性问题。currentStyle只有IE支持。取得当前应用的样getComputedStyle支持FF，Opera，Safari，Chrome等浏览器。取得最终应用的样式。
 
-`<script type="text/javascript">
+```
+<script type="text/javascript">
 
     var obj = document.getElementById("div");
 
@@ -38,11 +41,13 @@ setAttribute()对id同样适用。
     //IE下 需要
     objh=obj.currentStyle[height];
 
-</script>`
+</script>
+```
 
 解决兼容性的方法
 
-`function getStyle(element,property) {
+```
+function getStyle(element,property) {
 
     　　var value = element.style[camelize(property)];
 
@@ -61,4 +66,5 @@ setAttribute()对id同样适用。
     　　} 
   
     　　return value;
-    }`
+    }
+```
