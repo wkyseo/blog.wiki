@@ -26,7 +26,7 @@ setAttribute()对id同样适用。
 
 使用该方法我们可能需要用到计算当前样式值的方法。这里也具有兼容性问题。currentStyle只有IE支持。取得当前应用的样getComputedStyle支持FF，Opera，Safari，Chrome等浏览器。取得最终应用的样式。
 
-`script type="text/javascript">
+`<script type="text/javascript">
 
     var obj = document.getElementById("div");
 
